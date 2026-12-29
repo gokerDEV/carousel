@@ -1,99 +1,40 @@
-Carousel
-========
+<a href="https://goker.dev">
+  <img align="right" src="https://raw.githubusercontent.com/gokerDEV/carousel/master/assets/logo-animation.svg" width="44" alt="goker" />
+</a>
 
-**carousel** is a **jQuery** plug-in for image sliding.
+[![Status: R.I.P.](https://img.shields.io/badge/status-R.I.P.%20(2011--2013)-111113.svg)](https://ui.goker.dev#graveyard)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111113.svg)](./LICENSE)
+[![Series: The Return of the Living Dead](https://img.shields.io/badge/series-living%20dead-111113.svg)](https://goker.me/the-return-of-the-living-dead)
 
-### It has:
- *  Auto sliding
- *  Customizable animations/effects
- *  Context menu (right click) control
- 
-You can change [**animations/effects**](#animations) with plugin options easily.
-Carousel reads all dimension values from CSS and the plug-in's [**options**](#options) doesn't have any dimension values.
+# carousel *(R.I.P. · 2011–2013)*
 
-### Tested on: 
- *  Chromium (14.0.835.202)
- *  Google Chrome (15.0.874.120)
- *  Mozilla Firefox (3.6.17)
- *  Opera (11.52) 
- *  Internet Explorer (8.0.6001)
+> *Here lies `carousel.js` — laid to rest so nobody has to debug jQuery `animate({ left })` ever again.*
 
-You can check it on [gokercebeci.com/dev/carousel](http://gokercebeci.com/dev/carousel).
+When reviving 10+ year-old projects under [**"The Return of the Living Dead"**](https://goker.me/the-return-of-the-living-dead), we decided not to raise another carousel from the grave. Native CSS Scroll Snap, modern CSS `::scroll-button` / `::scroll-marker`, and Embla Carousel solved this properly.
 
-Usage
------
+## Use These Instead
 
-    <div class="carousel">
-        <div class="carousel-rail">
-            <div class="carousel-wagon">
-                <div class="carousel-item">
-                    [YOUR CONTENT 1]
-                </div>
-                <div class="carousel-item">
-                    [YOUR CONTENT 2]
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="/data/dev/carousel/carousel.js"></script>
-    <link rel="stylesheet" href="/data/dev/carousel/carousel.css" />
-    <script>
-        $('.carousel').carousel([options]);
-    </script>
+| Ecosystem | Modern Replacement |
+| :--- | :--- |
+| **Native CSS** | [MDN — CSS Scroll Snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap) |
+| **shadcn/ui** | [ui.shadcn.com — Carousel](https://ui.shadcn.com/docs/components/carousel) |
+| **Headless JS / React** | [Embla Carousel](https://www.embla-carousel.com/) |
 
-Options
--------
+## Legacy 2011–2013 Archive
 
-    init    : function(){}, // Optional init function.
-    start   : function(){}, // Optional start function.
-    finish  : function(){}, // Optional finish function. 
-    error   : function(){}, // Optional error function.
-    autoplay: false,        // default false.
-    animate : methods.animate, // Optional animate function.
-    click   : methods.click,   // Optional click function.
-    menu    : ['play','pause','left','right'] // context menu labels
+The original jQuery carousel (`v2.0.1`) is preserved intact in the [`legacy-2013`](https://github.com/gokerDEV/carousel/tree/legacy-2013) branch and [`v2.0.1-legacy`](https://github.com/gokerDEV/carousel/releases/tag/v2.0.1-legacy) git tag.
 
-Animations
-----------
+See the projects that **did** come back to life at **[ui.goker.dev](https://ui.goker.dev)**.
 
-    $.easing.custom = function(m, t, b, c, d){
-        if ((t/=d) < (1/2.75)){
-            return c*(7.5625*t*t) + b;
-        } else if (t < (2/2.75)){
-            return c*(7.5625*(t-=(1.5/2.75))*t + .75) + b;
-        } else if (t < (2.5/2.75)){
-            return c*(7.5625*(t-=(2.25/2.75))*t + .9375) + b;
-        } else {
-            return c*(7.5625*(t-=(2.625/2.75))*t + .984375) + b;
-        }
-    }
-    $('.custom-carousel').carousel({
-        animate : function(carousel, direction, to, isDone){
-            $this = this;
-            $this.start(carousel);
-            var speed = isDone ? 200 : 800;
-            carousel.wagon.animate({
-                'left': [to +'px', 'custom'] 
-            }, speed, function(){
-                if(isDone){
-                    carousel.wagon.animate({
-                        'left': direction == 'right' ? -carousel.way: 0 
-                    }, speed, function(){
-                        carousel.animating = false;
-                        $this.finish(carousel);
-                    });
-                } else {
-                    carousel.animating = false;
-                    $this.finish(carousel);
-                }
-            });
-        }
-    });
+---
 
-License
--------
-It is under [MIT License](https://github.com/gokercebeci/carousel/blob/master/LICENSE.md "MIT License").
+This is part of my ["The Return of the Living Dead"](https://goker.me/the-return-of-the-living-dead) project — returning 10+ year-old projects back to life (or burying them gracefully) with vibecoding (Gemini).
 
-Developer
----------
-[goker](http://gokercebeci.com/ "goker")
+If you love free and open source software, [support me on GitHub](https://github.com/sponsors/gokerDEV).
+
+---
+<p>
+  <a href="https://goker.dev">
+    <img src="https://raw.githubusercontent.com/gokerDEV/carousel/master/assets/logo.svg" height="28" alt="goker" align="right" />
+  </a>
+</p>
